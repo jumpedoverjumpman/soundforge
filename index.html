@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOUNDFORGE // ACOUSTIC SYNTHESIS</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="violet-grid"></div>
+  <div class="scanlines"></div>
+
+  <main class="deck-window">
+    <div class="window-top">
+      <div class="brand-title"><span>◆</span> S O U N D F O R G E . F M <span>◆</span></div>
+      <div id="audioStatus" class="sync-badge">standby ● click any preset or fader</div>
+    </div>
+
+    <div class="deck-body">
+      <aside class="left-deck">
+        <div class="panel art-panel">
+          <canvas id="asciiArtCanvas" width="250" height="210"></canvas>
+        </div>
+
+        <div class="panel meta-panel">
+          <div class="kicker">SYNTHESIS ENGINE</div>
+          <div id="activeProfileTitle" class="track-title">STANDBY_ARRAY</div>
+          <div class="kicker" style="margin-top:8px;">DSP ARCHITECTURE</div>
+          <div class="artist-name">WebAudio 48kHz // 4-CH</div>
+          <div id="engineStateLabel" class="playing-tag">[ IDLE ]</div>
+        </div>
+
+        <div class="panel spectrum-panel">
+          <div class="kicker">SPECTRUM // BLOCK MATRIX</div>
+          <pre id="asciiWaveCanvas" class="block-spectrum"></pre>
+        </div>
+
+        <div class="panel timer-panel">
+          <div class="timer-top">
+            <span class="kicker" style="margin:0;">SPRINT CLOCK</span>
+            <span id="timerDisplay" class="timer-clock">25:00</span>
+          </div>
+          <div class="timer-btns">
+            <button id="mode25Btn" class="btn-chip active">25M</button>
+            <button id="mode50Btn" class="btn-chip">50M</button>
+            <button id="timerStartBtn" class="btn-neon">START</button>
+            <button id="timerPauseBtn" class="btn-chip">PAUSE</button>
+            <button id="timerResetBtn" class="btn-chip">RESET</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="right-deck">
+        <div class="panel presets-bar">
+          <span class="kicker" style="margin:0;">SOUNDSCAPE PROFILES</span>
+          <div class="preset-btns">
+            <button class="preset-btn" data-preset="DEEP_CODE">[ DEEP_CODE ]</button>
+            <button class="preset-btn" data-preset="LATE_NIGHT_RAIN">[ LATE_NIGHT_RAIN ]</button>
+            <button class="preset-btn" data-preset="MONOLITH_DRONE">[ MONOLITH_DRONE ]</button>
+            <button class="preset-btn" data-preset="MASTER_SILENCE">[ SILENCE ]</button>
+          </div>
+        </div>
+
+        <div class="channels-stack">
+          <div class="panel ch-row" data-ch="brown">
+            <div class="ch-meta">
+              <span class="ch-tag">CH.01 // BROWN_NOISE</span>
+              <span class="ch-sub">Random-walk low-pass acoustic mask (~400 Hz)</span>
+            </div>
+            <div class="ch-controls">
+              <input type="range" class="vol-slider" data-ch="brown" min="0" max="100" value="0" />
+              <span class="vol-val" id="val-brown">0%</span>
+              <button class="mute-btn" data-ch="brown">[ MUTE ]</button>
+            </div>
+          </div>
+
+          <div class="panel ch-row" data-ch="rain">
+            <div class="ch-meta">
+              <span class="ch-tag">CH.02 // SYNTH_RAIN</span>
+              <span class="ch-sub">High-passed pink noise + stochastic droplet impulses</span>
+            </div>
+            <div class="ch-controls">
+              <input type="range" class="vol-slider" data-ch="rain" min="0" max="100" value="0" />
+              <span class="vol-val" id="val-rain">0%</span>
+              <button class="mute-btn" data-ch="rain">[ MUTE ]</button>
+            </div>
+          </div>
+
+          <div class="panel ch-row" data-ch="drone">
+            <div class="ch-meta">
+              <span class="ch-tag">CH.03 // SUB_DRONE</span>
+              <span class="ch-sub">Detuned dual-oscillator low-pass drone (110 / 110.5 Hz)</span>
+            </div>
+            <div class="ch-controls">
+              <input type="range" class="vol-slider" data-ch="drone" min="0" max="100" value="0" />
+              <span class="vol-val" id="val-drone">0%</span>
+              <button class="mute-btn" data-ch="drone">[ MUTE ]</button>
+            </div>
+          </div>
+
+          <div class="panel ch-row" data-ch="gamma">
+            <div class="ch-meta">
+              <span class="ch-tag">CH.04 // GAMMA_40HZ</span>
+              <span class="ch-sub">Stereo binaural focus beat (200 Hz L / 240 Hz R)</span>
+            </div>
+            <div class="ch-controls">
+              <input type="range" class="vol-slider" data-ch="gamma" min="0" max="100" value="0" />
+              <span class="vol-val" id="val-gamma">0%</span>
+              <button class="mute-btn" data-ch="gamma">[ MUTE ]</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom-rail">
+      <span id="elapsedStamp">00:00</span>
+      <div class="rail-track"><div id="sprintProgressBar" class="rail-fill"></div></div>
+      <span id="totalStamp">25:00</span>
+    </div>
+  </main>
+</body>
+</html>
